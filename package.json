@@ -1,0 +1,5 @@
+{
+  "name": "lumia-docs",
+  "private": true,
+  "scripts": { "test": "node --test tests/page.test.js" }
+}
