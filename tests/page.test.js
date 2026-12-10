@@ -32,9 +32,24 @@ test('과장 표현 0', () => {
 
 test('필수 절 4개와 대필 금지 원칙', () => {
   for (const h of ['만드는 문서', '일하는 방식', '실적', '문의']) assert.match(html, new RegExp(`<h2[^>]*>${h}</h2>`));
-  assert.ok(text.includes('대신 써 드리지 않습니다'));
+  assert.ok(text.includes('구조 검토와 피드백'));
 });
 
 test('외부 스크립트·추적 0', () => {
   assert.doesNotMatch(html, /<script/);
+});
+
+test('주 행동은 하단 고정 CTA 하나, 첫 화면에 실적 숫자와 그래픽 1개', () => {
+  assert.strictEqual([...html.matchAll(/class="cta[^"]*"/g)].length, 1);
+  assert.match(html, /\.bottom-cta\s*\{[^}]*position:\s*fixed/);
+  assert.match(html, /\.cta:hover/);
+  assert.match(html, /\.cta:active/);
+  assert.match(html, /:focus-visible/);
+  assert.match(html, /<img[^>]+src="assets\/memo\.png"[^>]*alt=""/);
+  assert.ok(text.includes('수상·선정 5건'));
+});
+
+test('회색 상자 카드 대신 목록 행, 실적 결과는 배지', () => {
+  assert.doesNotMatch(html, /class="[^"]*\bcard\b/);
+  assert.strictEqual([...html.matchAll(/class="badge[^"]*"/g)].length, 5);
 });
