@@ -46,7 +46,14 @@ test('주 행동은 하단 고정 CTA 하나, 첫 화면에 실적 숫자와 그
   assert.match(html, /\.cta:active/);
   assert.match(html, /:focus-visible/);
   assert.match(html, /<img[^>]+src="assets\/memo\.png"[^>]*alt=""/);
-  assert.ok(text.includes('수상·선정 5건'));
+  assert.match(text, /수상·선정\s+5건/);
+});
+
+test('2차 검수 반영 — CTA 문구는 도착지와 맞고, 상단바 불투명, 보조 글자 대비, 눌릴 듯한 칩 0', () => {
+  assert.match(html, /<a class="cta"[^>]*>크몽에서 문의하기<\/a>/);
+  assert.match(html, /\.topbar\s*\{[^}]*background:#fff;/);
+  assert.doesNotMatch(html, /\.note\s*\{[^}]*var\(--weak\)/);
+  assert.doesNotMatch(html, /\.stat\s*\{[^}]*background/);
 });
 
 test('회색 상자 카드 대신 목록 행, 실적 결과는 배지', () => {

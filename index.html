@@ -10,14 +10,15 @@
   * { box-sizing:border-box; }
   html { scroll-padding-top:56px; }
   body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif; color:var(--fg); background:#fff; line-height:1.6; word-break:keep-all; }
-  .topbar { position:sticky; top:0; z-index:10; background:rgba(255,255,255,.96); border-bottom:1px solid var(--line); }
+  .topbar { position:sticky; top:0; z-index:10; background:#fff; border-bottom:1px solid var(--line); }
   .topbar p { max-width:640px; margin:0 auto; padding:0 20px; height:52px; line-height:52px; font-size:16px; font-weight:700; }
   .topbar span { color:var(--blue); }
-  main { max-width:640px; margin:0 auto; padding:32px 20px 128px; }
+  main { max-width:640px; margin:0 auto; padding:32px 20px 160px; }
   .hero-img { display:block; width:80px; height:80px; margin:0 0 16px; }
   h1 { font-size:28px; line-height:1.4; margin:0 0 12px; }
   .lead { font-size:17px; color:var(--sub); margin:0 0 20px; }
-  .stat { display:inline-block; font-size:15px; font-weight:600; color:var(--blue); background:var(--blue-weak); border-radius:8px; padding:4px 12px; margin:0; }
+  .stat { font-size:17px; font-weight:600; color:var(--fg); margin:0; }
+  .stat strong { font-size:24px; font-weight:700; color:var(--blue); margin-left:4px; }
   h2 { font-size:20px; margin:48px 0 8px; }
   ul, ol { list-style:none; padding:0; margin:0; }
   .row { padding:16px 0; border-bottom:1px solid var(--line); }
@@ -30,7 +31,8 @@
   .award strong { font-weight:600; }
   .badge { flex:none; font-style:normal; font-size:13px; font-weight:600; color:var(--sub); background:#f2f4f6; border-radius:8px; padding:4px 8px; }
   .badge.top { color:var(--blue); background:var(--blue-weak); }
-  .note { font-size:14px; color:var(--weak); margin:12px 0 0; }
+  .note { font-size:14px; color:var(--sub); margin:12px 0 0; }
+  .go-hint { max-width:600px; margin:0 auto 8px; text-align:center; font-size:13px; color:var(--sub); }
   .contact { font-size:16px; color:var(--sub); margin:0; }
   .bottom-cta { position:fixed; left:0; right:0; bottom:0; z-index:10; background:linear-gradient(rgba(255,255,255,0), #fff 24px); padding:24px 20px calc(16px + env(safe-area-inset-bottom)); }
   .cta { display:block; max-width:600px; margin:0 auto; text-align:center; background:var(--blue); color:#fff; text-decoration:none; font-size:17px; font-weight:600; min-height:56px; padding:16px; border-radius:16px; transition:background-color .15s ease, transform .1s ease; }
@@ -46,7 +48,7 @@
   <img class="hero-img" src="assets/memo.png" alt="" width="80" height="80">
   <h1>심사위원이 읽는 순서대로 쓰는<br>사업계획서·제안서</h1>
   <p class="lead">공고 원문과 배점표를 먼저 읽고, 점수가 나는 칸부터 채워요.</p>
-  <p class="stat">2026년 수상·선정 5건 · 부문 대상 1건</p>
+  <p class="stat">2026년 수상·선정 <strong>5건</strong></p>
 
   <h2>만드는 문서</h2>
   <ul>
@@ -77,6 +79,6 @@
   <p class="contact">공고 링크와 지금 가진 자료를 크몽 메시지로 보내 주세요. 범위와 일정을 정리해 답드려요.</p>
   <p class="note">본인 작성이 요건인 공모전은 구조 검토와 피드백으로 도와드려요.</p>
 </main>
-<div class="bottom-cta"><a class="cta" href="https://kmong.com/@Ryugi62">크몽에서 견적 받기</a></div>
+<div class="bottom-cta"><p class="go-hint">크몽 프로필로 이동해 메시지로 물어볼 수 있어요</p><a class="cta" href="https://kmong.com/@Ryugi62">크몽에서 문의하기</a></div>
 </body>
 </html>
